@@ -86,8 +86,8 @@ fn main() {
     }
     
     // Clean up intermediate files
-    let _ = fs::remove_file(&asm_file);
-    let _ = fs::remove_file(&obj_file);
+    // let _ = fs::remove_file(&asm_file);
+    // let _ = fs::remove_file(&obj_file);
     
     println!("Success! Binary written to ./{}", output_path);
     println!("Run it with: ./{}", output_path);
