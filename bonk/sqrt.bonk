@@ -1,0 +1,25 @@
+# integer square root using newton's method
+# returns floor(sqrt(n))
+
+main =
+  (block
+    (let n (input))
+    
+    # handle zero
+    (if (eq n 0)
+        (print 0)
+        (block
+          # start with n as initial guess
+          (let guess n)
+          
+          # iterate until convergence
+          (let i 0)
+          (while (lt i 20)
+            (block
+              (let new_guess (div (add guess (div n guess)) 2))
+              (if (gte new_guess guess)
+                  (let i 20)  # break - converged
+                  (let guess new_guess))
+              (let i (add i 1))))
+          
+          (print guess))))

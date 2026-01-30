@@ -1,0 +1,16 @@
+# dp fibonacci
+
+main =
+  (block
+    (let n (input))
+    (let a 0)
+    (let b 1)
+    (let i 0)
+    (while (lt i n)
+      (block
+        (let temp b)
+        (let b (add a b))
+        (let a temp)
+        (let i (add i 1))))
+    (print a)
+  )

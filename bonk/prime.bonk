@@ -1,0 +1,26 @@
+# Prime number checker
+# Returns 1 if prime, 0 if not
+
+main =
+  (block
+    (let n (input))
+    
+    # Handle edge cases
+    (if (lt n 2)
+        (block (print 0))
+        
+        # Check if n is prime
+        (block
+          (let is_prime 1)
+          (let i 2)
+          
+          # Check divisors from 2 to sqrt(n) (roughly)
+          (while (lt i (div n 2))
+            (block
+              (if (eq (mod n i) 0)
+                  (block
+                    (let is_prime 0)
+                    (let i n))  # Break by setting i to n
+                  (let i (add i 1)))))
+          
+          (print is_prime))))

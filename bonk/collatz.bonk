@@ -1,0 +1,17 @@
+# Collatz conjecture - count steps to reach 1
+# If even: divide by 2
+# If odd: multiply by 3 and add 1
+
+main =
+  (block
+    (let n (input))
+    (let steps 0)
+    
+    (while (gt n 1)
+      (block
+        (if (eq (mod n 2) 0)
+            (let n (div n 2))
+            (let n (add (mul n 3) 1)))
+        (let steps (add steps 1))))
+    
+    (print steps))
